@@ -119,7 +119,7 @@
     <section class="relative overflow-hidden bg-gradient-to-b from-softTint/80 via-white to-white">
       <div class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-20">
         <div class="grid items-center gap-10 lg:grid-cols-12">
-          <div class="lg:col-span-6 space-y-6">
+          <div class="lg:col-span-6 min-w-0 space-y-6">
             <div class="inline-flex items-center gap-2.5 rounded-full border border-borderSoft bg-white px-3.5 py-1.5 text-xs font-medium text-brandPurple shadow-sm">
               <span class="h-2 w-2 rounded-full bg-ellipsis-gradient"></span>
               <span>Content &amp; Publishing Services Studio</span>
@@ -139,20 +139,22 @@
                 <span>Explore Services</span>
               </a>
             </div>
-            <div class="grid grid-cols-1 gap-5 border-t border-borderSoft pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-borderSoft">
-  <div class="sm:pr-5">
-    <p class="font-editorial text-2xl font-semibold leading-tight text-brandPurple whitespace-nowrap">4+ Years</p>
-    <p class="mt-1 text-xs leading-snug text-muted">Editorial & Content Operations</p>
-  </div>
-  <div class="sm:px-5">
-    <p class="font-editorial text-2xl font-semibold leading-tight text-brandPurple whitespace-nowrap">Multi-Format</p>
-    <p class="mt-1 text-xs leading-snug text-muted">Print, Digital, Audio & Video</p>
-  </div>
-  <div class="sm:pl-5">
-    <p class="font-editorial text-2xl font-semibold leading-tight text-brandPurple whitespace-nowrap">Global Sync</p>
-    <p class="mt-1 text-xs leading-snug text-muted">Based in India, Working Worldwide</p>
-  </div>
-</div>
+            <div class="flex flex-col gap-5 border-t border-borderSoft pt-6 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <div>
+                <p class="font-editorial text-xl xl:text-2xl font-semibold leading-tight text-brandPurple">4+ Years</p>
+                <p class="mt-1 text-xs leading-snug text-muted">Editorial &amp; Content<br class="hidden sm:inline" /> Operations</p>
+              </div>
+              <div class="hidden sm:block w-px self-stretch bg-borderSoft" aria-hidden="true"></div>
+              <div>
+                <p class="font-editorial text-xl xl:text-2xl font-semibold leading-tight text-brandPurple">Multi-Format</p>
+                <p class="mt-1 text-xs leading-snug text-muted">Print, Digital, Audio<br class="hidden sm:inline" /> &amp; Video</p>
+              </div>
+              <div class="hidden sm:block w-px self-stretch bg-borderSoft" aria-hidden="true"></div>
+              <div>
+                <p class="font-editorial text-xl xl:text-2xl font-semibold leading-tight text-brandPurple">Global Sync</p>
+                <p class="mt-1 text-xs leading-snug text-muted">Based in India, Working<br class="hidden sm:inline" /> Worldwide</p>
+              </div>
+            </div>
           </div>
 
           <div class="lg:col-span-6">
