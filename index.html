@@ -88,7 +88,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(10px, 1.4vw, 18px);
+      gap: 8px;
     }
     .loader-dot {
       border-radius: 9999px;
@@ -98,18 +98,18 @@
       animation: ellipsisWave 1.2s ease-in-out infinite;
     }
     .loader-dot-sm {
-      width: clamp(38px, 5vw, 58px);
-      height: clamp(38px, 5vw, 58px);
+      width: 20px;
+      height: 20px;
       animation-delay: 0s;
     }
     .loader-dot-md {
-      width: clamp(54px, 7.2vw, 82px);
-      height: clamp(54px, 7.2vw, 82px);
+      width: 30px;
+      height: 30px;
       animation-delay: 0.16s;
     }
     .loader-dot-lg {
-      width: clamp(74px, 9.8vw, 112px);
-      height: clamp(74px, 9.8vw, 112px);
+      width: 42px;
+      height: 42px;
       animation-delay: 0.32s;
     }
     @keyframes ellipsisWave {
@@ -117,7 +117,7 @@
         transform: translateY(0);
       }
       30% {
-        transform: translateY(-28px);
+        transform: translateY(-16px);
       }
     }
     @media (prefers-reduced-motion: reduce) {
