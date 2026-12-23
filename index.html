@@ -711,59 +711,42 @@
             </button>
           </form>
 
-          <!-- Free Book a Call Card -->
-          <form id="call-form" class="lg:col-span-5 rounded-2xl border border-brandLavender/70 bg-softTint/75 p-6 shadow-sm sm:p-7 space-y-4" novalidate>
+          <!-- Free Book a Call Card (Calendly) -->
+          <div id="book-call" class="lg:col-span-5 rounded-2xl border border-brandLavender/70 bg-softTint/75 p-6 shadow-sm sm:p-7 flex flex-col justify-between space-y-4">
             <div class="border-b border-borderSoft pb-3">
               <div class="flex items-center gap-2 text-brandPurple text-xs font-semibold uppercase tracking-widest mb-1">
                 <i data-lucide="calendar-clock" class="h-3.5 w-3.5 text-brandPink"></i>
-                <span>20-Minute Intro • Free</span>
+                <span>30-Minute Intro • Free</span>
               </div>
               <h3 class="font-editorial text-2xl font-medium text-ink">Book a Free Call</h3>
-              <p class="text-xs text-muted mt-0.5">Prefer to talk through your project live? Request a quick discovery call and we will confirm a slot within one business day.</p>
+              <p class="text-xs text-muted mt-0.5">Pick an open slot directly on Sravya’s calendar to discuss your project live.</p>
             </div>
 
-            <div>
-              <label for="call-name" class="block text-xs font-medium text-ink mb-1.5">Your Name *</label>
-              <input id="call-name" type="text" required placeholder="e.g., Jordan Patel" class="w-full rounded-lg border border-borderSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-brandPurple focus:outline-none" />
+            <!-- Live Calendly Inline Embed -->
+            <div class="overflow-hidden rounded-xl border border-borderSoft bg-white">
+              <div
+                class="calendly-inline-widget"
+                data-url="https://calendly.com/sravya-theellipsisstudio/30min?hide_gdpr_banner=1&amp;primary_color=6b2da2"
+                style="min-width:260px;height:470px;"
+              ></div>
             </div>
 
-            <div>
-              <label for="call-email" class="block text-xs font-medium text-ink mb-1.5">Work Email *</label>
-              <input id="call-email" type="email" required placeholder="you@company.com" class="w-full rounded-lg border border-borderSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-brandPurple focus:outline-none" />
+            <div class="space-y-2">
+              <a
+                href="https://calendly.com/sravya-theellipsisstudio/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brandPurple px-5 py-2.5 text-sm font-semibold text-white hover:bg-brandDarkLight transition-colors shadow-sm"
+              >
+                <i data-lucide="calendar-check" class="h-4 w-4"></i>
+                <span>Open Calendly in New Tab</span>
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+              <p class="text-[11px] leading-relaxed text-muted text-center">
+                No obligation. Automated calendar invite sent on confirmation.
+              </p>
             </div>
-
-            <div class="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label for="call-date" class="block text-xs font-medium text-ink mb-1.5">Preferred Day *</label>
-                <input id="call-date" type="date" required class="w-full rounded-lg border border-borderSoft bg-white px-3.5 py-2.5 text-sm text-ink focus:border-brandPurple focus:outline-none" />
-              </div>
-              <div>
-                <label for="call-time" class="block text-xs font-medium text-ink mb-1.5">Preferred Window</label>
-                <select id="call-time" class="w-full rounded-lg border border-borderSoft bg-white px-3.5 py-2.5 text-sm text-ink focus:border-brandPurple focus:outline-none">
-                  <option value="Morning (IST)">Morning (IST)</option>
-                  <option value="Afternoon (IST / UK / EU)">Afternoon (IST / UK / EU)</option>
-                  <option value="Evening (IST / US East)">Evening (IST / US East)</option>
-                  <option value="Flexible">Flexible</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="call-topic" class="block text-xs font-medium text-ink mb-1.5">What Would You Like to Discuss?</label>
-              <input id="call-topic" type="text" placeholder="e.g., Copy editing schedule, content retainer, video reels" class="w-full rounded-lg border border-borderSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-brandPurple focus:outline-none" />
-            </div>
-
-            <p id="call-error" class="hidden text-xs font-medium text-brandCoral"></p>
-
-            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brandPurple px-5 py-3 text-sm font-semibold text-white hover:bg-brandDarkLight transition-colors shadow-sm">
-              <i data-lucide="calendar-check" class="h-4 w-4"></i>
-              <span>Request Free Call</span>
-            </button>
-
-            <p class="text-[11px] leading-relaxed text-muted text-center">
-              No obligation. Happy to switch to Google Meet, Zoom, or Microsoft Teams.
-            </p>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1775,38 +1758,6 @@
       });
 
 
-      // Free discovery call form submission
-      const callForm = document.getElementById('call-form');
-      const callErr = document.getElementById('call-error');
-
-      callForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('call-name').value.trim();
-        const email = document.getElementById('call-email').value.trim();
-        const date = document.getElementById('call-date').value;
-        const windowLabel = document.getElementById('call-time').value;
-        const topic = document.getElementById('call-topic').value.trim() || 'General introduction & project scoping';
-
-        if (!name || !email || !email.includes('@') || !date) {
-          callErr.textContent = 'Please enter your name, a valid email, and a preferred day for the call.';
-          callErr.classList.remove('hidden');
-          return;
-        }
-        callErr.classList.add('hidden');
-
-        const subject = encodeURIComponent(`Ellipsis Free Discovery Call Request — ${name}`);
-        const bodyText = `Name: ${name}\nWork Email: ${email}\nPreferred Day: ${date}\nPreferred Window: ${windowLabel}\nDiscussion Topic: ${topic}`;
-        lastPreparedText = bodyText;
-        lastPreparedMailto = `mailto:sravya@theellipsisstudio.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
-
-        document.getElementById('modal-title').textContent = 'Call Request Ready';
-        document.getElementById('modal-mailto-link').href = lastPreparedMailto;
-        document.getElementById('modal-summary').textContent =
-          `Thank you, ${name}. Your free 20-minute call request for ${date} (${windowLabel}) is ready to send to sravya@theellipsisstudio.com.`;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      });
-
       document.getElementById('close-modal-btn').addEventListener('click', () => {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -1824,6 +1775,7 @@
       });
     });
   </script>
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script>
     (function () {
       const loader = document.getElementById('page-loader');
